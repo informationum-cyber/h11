@@ -23,6 +23,8 @@ export interface PMPQuizConfig {
   durationMinutes: number
   /** Show the "View PMP Tutoring Options" CTA on the results page. Defaults to true. */
   showTutoringCTA?: boolean
+  /** Phrase describing domain coverage on the intro screen, e.g. "all three PMP domains" or "all three domains". Defaults to "all three PMP domains". */
+  domainsNote?: string
   /** Skip the password gate — use when a parent page has already unlocked this slug. Defaults to false. */
   skipGate?: boolean
 }
@@ -42,7 +44,7 @@ function articleFor(n: number) {
 }
 
 export function PMPQuizPage({ config }: { config: PMPQuizConfig }) {
-  const { title, questions, durationMinutes, showTutoringCTA = true, skipGate = false } = config
+  const { title, questions, durationMinutes, showTutoringCTA = true, skipGate = false, domainsNote = 'all three PMP domains' } = config
   const testPassword = config.password.toUpperCase()
   const durationSeconds = durationMinutes * 60
   const unlockKey = `pmp_unlocked_${config.slug}`
@@ -182,7 +184,7 @@ export function PMPQuizPage({ config }: { config: PMPQuizConfig }) {
           <div className="max-w-2xl mx-auto text-center">
             <h1 className="text-4xl font-bold text-[#143D2D] mb-4">{title}</h1>
             <p className="text-gray-600 mb-10 font-light text-lg">
-              {questions.length} scenario-based questions covering all three PMP domains, timed to {articleFor(durationMinutes)} {durationMinutes}-minute window.
+              {questions.length} scenario-based questions covering {domainsNote}, timed to {articleFor(durationMinutes)} {durationMinutes}-minute window.
             </p>
             <div className="grid grid-cols-3 gap-4 mb-10">
               <div className="bg-gray-50 rounded-xl p-5">

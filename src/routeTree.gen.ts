@@ -32,6 +32,7 @@ import { Route as CapmDomain4RouteImport } from './routes/capm-domain4'
 import { Route as CapmDomain3RouteImport } from './routes/capm-domain3'
 import { Route as CapmDomain1Set2RouteImport } from './routes/capm-domain1-set2'
 import { Route as CapmDomain1MockRouteImport } from './routes/capm-domain1-mock'
+import { Route as BrettPracticeTestRouteImport } from './routes/brett-practice-test'
 import { Route as BookMabelaRouteImport } from './routes/book-mabela'
 import { Route as AygulQuizRouteImport } from './routes/aygul-quiz'
 import { Route as AnastasiaBizenvRouteImport } from './routes/anastasia-bizenv'
@@ -158,6 +159,11 @@ const CapmDomain1MockRoute = CapmDomain1MockRouteImport.update({
   path: '/capm-domain1-mock',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BrettPracticeTestRoute = BrettPracticeTestRouteImport.update({
+  id: '/brett-practice-test',
+  path: '/brett-practice-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BookMabelaRoute = BookMabelaRouteImport.update({
   id: '/book-mabela',
   path: '/book-mabela',
@@ -211,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/anastasia-bizenv': typeof AnastasiaBizenvRoute
   '/aygul-quiz': typeof AygulQuizRoute
   '/book-mabela': typeof BookMabelaRoute
+  '/brett-practice-test': typeof BrettPracticeTestRoute
   '/capm-domain1-mock': typeof CapmDomain1MockRoute
   '/capm-domain1-set2': typeof CapmDomain1Set2Route
   '/capm-domain3': typeof CapmDomain3Route
@@ -245,6 +252,7 @@ export interface FileRoutesByTo {
   '/anastasia-bizenv': typeof AnastasiaBizenvRoute
   '/aygul-quiz': typeof AygulQuizRoute
   '/book-mabela': typeof BookMabelaRoute
+  '/brett-practice-test': typeof BrettPracticeTestRoute
   '/capm-domain1-mock': typeof CapmDomain1MockRoute
   '/capm-domain1-set2': typeof CapmDomain1Set2Route
   '/capm-domain3': typeof CapmDomain3Route
@@ -280,6 +288,7 @@ export interface FileRoutesById {
   '/anastasia-bizenv': typeof AnastasiaBizenvRoute
   '/aygul-quiz': typeof AygulQuizRoute
   '/book-mabela': typeof BookMabelaRoute
+  '/brett-practice-test': typeof BrettPracticeTestRoute
   '/capm-domain1-mock': typeof CapmDomain1MockRoute
   '/capm-domain1-set2': typeof CapmDomain1Set2Route
   '/capm-domain3': typeof CapmDomain3Route
@@ -316,6 +325,7 @@ export interface FileRouteTypes {
     | '/anastasia-bizenv'
     | '/aygul-quiz'
     | '/book-mabela'
+    | '/brett-practice-test'
     | '/capm-domain1-mock'
     | '/capm-domain1-set2'
     | '/capm-domain3'
@@ -350,6 +360,7 @@ export interface FileRouteTypes {
     | '/anastasia-bizenv'
     | '/aygul-quiz'
     | '/book-mabela'
+    | '/brett-practice-test'
     | '/capm-domain1-mock'
     | '/capm-domain1-set2'
     | '/capm-domain3'
@@ -384,6 +395,7 @@ export interface FileRouteTypes {
     | '/anastasia-bizenv'
     | '/aygul-quiz'
     | '/book-mabela'
+    | '/brett-practice-test'
     | '/capm-domain1-mock'
     | '/capm-domain1-set2'
     | '/capm-domain3'
@@ -419,6 +431,7 @@ export interface RootRouteChildren {
   AnastasiaBizenvRoute: typeof AnastasiaBizenvRoute
   AygulQuizRoute: typeof AygulQuizRoute
   BookMabelaRoute: typeof BookMabelaRoute
+  BrettPracticeTestRoute: typeof BrettPracticeTestRoute
   CapmDomain1MockRoute: typeof CapmDomain1MockRoute
   CapmDomain1Set2Route: typeof CapmDomain1Set2Route
   CapmDomain3Route: typeof CapmDomain3Route
@@ -611,6 +624,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CapmDomain1MockRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/brett-practice-test': {
+      id: '/brett-practice-test'
+      path: '/brett-practice-test'
+      fullPath: '/brett-practice-test'
+      preLoaderRoute: typeof BrettPracticeTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/book-mabela': {
       id: '/book-mabela'
       path: '/book-mabela'
@@ -683,6 +703,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnastasiaBizenvRoute: AnastasiaBizenvRoute,
   AygulQuizRoute: AygulQuizRoute,
   BookMabelaRoute: BookMabelaRoute,
+  BrettPracticeTestRoute: BrettPracticeTestRoute,
   CapmDomain1MockRoute: CapmDomain1MockRoute,
   CapmDomain1Set2Route: CapmDomain1Set2Route,
   CapmDomain3Route: CapmDomain3Route,
