@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VizhunRouteImport } from './routes/vizhun'
+import { Route as SitemapRouteImport } from './routes/sitemap'
 import { Route as ReimbursementRouteImport } from './routes/reimbursement'
 import { Route as ProcessTestLoryshaRouteImport } from './routes/process-test-lorysha'
 import { Route as Pmp25q50mRouteImport } from './routes/pmp25q50m'
@@ -46,6 +47,11 @@ import { Route as ConsultantsMatthewWangRouteImport } from './routes/consultants
 const VizhunRoute = VizhunRouteImport.update({
   id: '/vizhun',
   path: '/vizhun',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapRoute = SitemapRouteImport.update({
+  id: '/sitemap',
+  path: '/sitemap',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReimbursementRoute = ReimbursementRouteImport.update({
@@ -240,6 +246,7 @@ export interface FileRoutesByFullPath {
   '/pmp25q50m': typeof Pmp25q50mRoute
   '/process-test-lorysha': typeof ProcessTestLoryshaRoute
   '/reimbursement': typeof ReimbursementRoute
+  '/sitemap': typeof SitemapRoute
   '/vizhun': typeof VizhunRoute
   '/consultants/matthew-wang': typeof ConsultantsMatthewWangRoute
   '/consultants/revthee-ganesan': typeof ConsultantsRevtheeGanesanRoute
@@ -275,6 +282,7 @@ export interface FileRoutesByTo {
   '/pmp25q50m': typeof Pmp25q50mRoute
   '/process-test-lorysha': typeof ProcessTestLoryshaRoute
   '/reimbursement': typeof ReimbursementRoute
+  '/sitemap': typeof SitemapRoute
   '/vizhun': typeof VizhunRoute
   '/consultants/matthew-wang': typeof ConsultantsMatthewWangRoute
   '/consultants/revthee-ganesan': typeof ConsultantsRevtheeGanesanRoute
@@ -311,6 +319,7 @@ export interface FileRoutesById {
   '/pmp25q50m': typeof Pmp25q50mRoute
   '/process-test-lorysha': typeof ProcessTestLoryshaRoute
   '/reimbursement': typeof ReimbursementRoute
+  '/sitemap': typeof SitemapRoute
   '/vizhun': typeof VizhunRoute
   '/consultants/matthew-wang': typeof ConsultantsMatthewWangRoute
   '/consultants/revthee-ganesan': typeof ConsultantsRevtheeGanesanRoute
@@ -348,6 +357,7 @@ export interface FileRouteTypes {
     | '/pmp25q50m'
     | '/process-test-lorysha'
     | '/reimbursement'
+    | '/sitemap'
     | '/vizhun'
     | '/consultants/matthew-wang'
     | '/consultants/revthee-ganesan'
@@ -383,6 +393,7 @@ export interface FileRouteTypes {
     | '/pmp25q50m'
     | '/process-test-lorysha'
     | '/reimbursement'
+    | '/sitemap'
     | '/vizhun'
     | '/consultants/matthew-wang'
     | '/consultants/revthee-ganesan'
@@ -418,6 +429,7 @@ export interface FileRouteTypes {
     | '/pmp25q50m'
     | '/process-test-lorysha'
     | '/reimbursement'
+    | '/sitemap'
     | '/vizhun'
     | '/consultants/matthew-wang'
     | '/consultants/revthee-ganesan'
@@ -454,6 +466,7 @@ export interface RootRouteChildren {
   Pmp25q50mRoute: typeof Pmp25q50mRoute
   ProcessTestLoryshaRoute: typeof ProcessTestLoryshaRoute
   ReimbursementRoute: typeof ReimbursementRoute
+  SitemapRoute: typeof SitemapRoute
   VizhunRoute: typeof VizhunRoute
   ConsultantsMatthewWangRoute: typeof ConsultantsMatthewWangRoute
   ConsultantsRevtheeGanesanRoute: typeof ConsultantsRevtheeGanesanRoute
@@ -468,6 +481,13 @@ declare module '@tanstack/react-router' {
       path: '/vizhun'
       fullPath: '/vizhun'
       preLoaderRoute: typeof VizhunRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap': {
+      id: '/sitemap'
+      path: '/sitemap'
+      fullPath: '/sitemap'
+      preLoaderRoute: typeof SitemapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reimbursement': {
@@ -726,6 +746,7 @@ const rootRouteChildren: RootRouteChildren = {
   Pmp25q50mRoute: Pmp25q50mRoute,
   ProcessTestLoryshaRoute: ProcessTestLoryshaRoute,
   ReimbursementRoute: ReimbursementRoute,
+  SitemapRoute: SitemapRoute,
   VizhunRoute: VizhunRoute,
   ConsultantsMatthewWangRoute: ConsultantsMatthewWangRoute,
   ConsultantsRevtheeGanesanRoute: ConsultantsRevtheeGanesanRoute,

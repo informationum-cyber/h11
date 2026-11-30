@@ -359,7 +359,10 @@ function LandingPage() {
           </p>
           <div className="text-sm text-gray-400">
             &copy; {new Date().getFullYear()} Hansel Eleven Inc. All rights
-            reserved.
+            reserved. &middot;{' '}
+            <Link to="/sitemap" className="hover:text-white transition-colors">
+              Site Map
+            </Link>
           </div>
         </div>
       </footer>
