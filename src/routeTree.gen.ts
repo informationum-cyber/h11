@@ -29,6 +29,7 @@ import { Route as ContractorAdminRouteImport } from './routes/contractor-admin'
 import { Route as ClassRegisterRouteImport } from './routes/class-register'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as CareerTransformationRouteImport } from './routes/career-transformation'
+import { Route as CapmMock25RouteImport } from './routes/capm-mock-25'
 import { Route as CapmDomain4RouteImport } from './routes/capm-domain4'
 import { Route as CapmDomain3RouteImport } from './routes/capm-domain3'
 import { Route as CapmDomain1Set2RouteImport } from './routes/capm-domain1-set2'
@@ -145,6 +146,11 @@ const CareerTransformationRoute = CareerTransformationRouteImport.update({
   path: '/career-transformation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CapmMock25Route = CapmMock25RouteImport.update({
+  id: '/capm-mock-25',
+  path: '/capm-mock-25',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CapmDomain4Route = CapmDomain4RouteImport.update({
   id: '/capm-domain4',
   path: '/capm-domain4',
@@ -228,6 +234,7 @@ export interface FileRoutesByFullPath {
   '/capm-domain1-set2': typeof CapmDomain1Set2Route
   '/capm-domain3': typeof CapmDomain3Route
   '/capm-domain4': typeof CapmDomain4Route
+  '/capm-mock-25': typeof CapmMock25Route
   '/career-transformation': typeof CareerTransformationRoute
   '/careers': typeof CareersRoute
   '/class-register': typeof ClassRegisterRoute
@@ -264,6 +271,7 @@ export interface FileRoutesByTo {
   '/capm-domain1-set2': typeof CapmDomain1Set2Route
   '/capm-domain3': typeof CapmDomain3Route
   '/capm-domain4': typeof CapmDomain4Route
+  '/capm-mock-25': typeof CapmMock25Route
   '/career-transformation': typeof CareerTransformationRoute
   '/careers': typeof CareersRoute
   '/class-register': typeof ClassRegisterRoute
@@ -301,6 +309,7 @@ export interface FileRoutesById {
   '/capm-domain1-set2': typeof CapmDomain1Set2Route
   '/capm-domain3': typeof CapmDomain3Route
   '/capm-domain4': typeof CapmDomain4Route
+  '/capm-mock-25': typeof CapmMock25Route
   '/career-transformation': typeof CareerTransformationRoute
   '/careers': typeof CareersRoute
   '/class-register': typeof ClassRegisterRoute
@@ -339,6 +348,7 @@ export interface FileRouteTypes {
     | '/capm-domain1-set2'
     | '/capm-domain3'
     | '/capm-domain4'
+    | '/capm-mock-25'
     | '/career-transformation'
     | '/careers'
     | '/class-register'
@@ -375,6 +385,7 @@ export interface FileRouteTypes {
     | '/capm-domain1-set2'
     | '/capm-domain3'
     | '/capm-domain4'
+    | '/capm-mock-25'
     | '/career-transformation'
     | '/careers'
     | '/class-register'
@@ -411,6 +422,7 @@ export interface FileRouteTypes {
     | '/capm-domain1-set2'
     | '/capm-domain3'
     | '/capm-domain4'
+    | '/capm-mock-25'
     | '/career-transformation'
     | '/careers'
     | '/class-register'
@@ -448,6 +460,7 @@ export interface RootRouteChildren {
   CapmDomain1Set2Route: typeof CapmDomain1Set2Route
   CapmDomain3Route: typeof CapmDomain3Route
   CapmDomain4Route: typeof CapmDomain4Route
+  CapmMock25Route: typeof CapmMock25Route
   CareerTransformationRoute: typeof CareerTransformationRoute
   CareersRoute: typeof CareersRoute
   ClassRegisterRoute: typeof ClassRegisterRoute
@@ -616,6 +629,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareerTransformationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/capm-mock-25': {
+      id: '/capm-mock-25'
+      path: '/capm-mock-25'
+      fullPath: '/capm-mock-25'
+      preLoaderRoute: typeof CapmMock25RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/capm-domain4': {
       id: '/capm-domain4'
       path: '/capm-domain4'
@@ -728,6 +748,7 @@ const rootRouteChildren: RootRouteChildren = {
   CapmDomain1Set2Route: CapmDomain1Set2Route,
   CapmDomain3Route: CapmDomain3Route,
   CapmDomain4Route: CapmDomain4Route,
+  CapmMock25Route: CapmMock25Route,
   CareerTransformationRoute: CareerTransformationRoute,
   CareersRoute: CareersRoute,
   ClassRegisterRoute: ClassRegisterRoute,
