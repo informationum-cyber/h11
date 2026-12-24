@@ -21,6 +21,7 @@ import { Route as People_test_reviewRouteImport } from './routes/people_test_rev
 import { Route as People_testRouteImport } from './routes/people_test'
 import { Route as PaymentSuccessRouteImport } from './routes/payment-success'
 import { Route as LearningTransformationRouteImport } from './routes/learning-transformation'
+import { Route as L13ScoreboardRouteImport } from './routes/l13-scoreboard'
 import { Route as HartRouteImport } from './routes/hart'
 import { Route as GregCaseStudiesRouteImport } from './routes/greg-case-studies'
 import { Route as EnterpriseTransformationRouteImport } from './routes/enterprise-transformation'
@@ -103,6 +104,11 @@ const PaymentSuccessRoute = PaymentSuccessRouteImport.update({
 const LearningTransformationRoute = LearningTransformationRouteImport.update({
   id: '/learning-transformation',
   path: '/learning-transformation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const L13ScoreboardRoute = L13ScoreboardRouteImport.update({
+  id: '/l13-scoreboard',
+  path: '/l13-scoreboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HartRoute = HartRouteImport.update({
@@ -243,6 +249,7 @@ export interface FileRoutesByFullPath {
   '/enterprise-transformation': typeof EnterpriseTransformationRoute
   '/greg-case-studies': typeof GregCaseStudiesRoute
   '/hart': typeof HartRoute
+  '/l13-scoreboard': typeof L13ScoreboardRoute
   '/learning-transformation': typeof LearningTransformationRoute
   '/payment-success': typeof PaymentSuccessRoute
   '/people_test': typeof People_testRoute
@@ -280,6 +287,7 @@ export interface FileRoutesByTo {
   '/enterprise-transformation': typeof EnterpriseTransformationRoute
   '/greg-case-studies': typeof GregCaseStudiesRoute
   '/hart': typeof HartRoute
+  '/l13-scoreboard': typeof L13ScoreboardRoute
   '/learning-transformation': typeof LearningTransformationRoute
   '/payment-success': typeof PaymentSuccessRoute
   '/people_test': typeof People_testRoute
@@ -318,6 +326,7 @@ export interface FileRoutesById {
   '/enterprise-transformation': typeof EnterpriseTransformationRoute
   '/greg-case-studies': typeof GregCaseStudiesRoute
   '/hart': typeof HartRoute
+  '/l13-scoreboard': typeof L13ScoreboardRoute
   '/learning-transformation': typeof LearningTransformationRoute
   '/payment-success': typeof PaymentSuccessRoute
   '/people_test': typeof People_testRoute
@@ -357,6 +366,7 @@ export interface FileRouteTypes {
     | '/enterprise-transformation'
     | '/greg-case-studies'
     | '/hart'
+    | '/l13-scoreboard'
     | '/learning-transformation'
     | '/payment-success'
     | '/people_test'
@@ -394,6 +404,7 @@ export interface FileRouteTypes {
     | '/enterprise-transformation'
     | '/greg-case-studies'
     | '/hart'
+    | '/l13-scoreboard'
     | '/learning-transformation'
     | '/payment-success'
     | '/people_test'
@@ -431,6 +442,7 @@ export interface FileRouteTypes {
     | '/enterprise-transformation'
     | '/greg-case-studies'
     | '/hart'
+    | '/l13-scoreboard'
     | '/learning-transformation'
     | '/payment-success'
     | '/people_test'
@@ -469,6 +481,7 @@ export interface RootRouteChildren {
   EnterpriseTransformationRoute: typeof EnterpriseTransformationRoute
   GregCaseStudiesRoute: typeof GregCaseStudiesRoute
   HartRoute: typeof HartRoute
+  L13ScoreboardRoute: typeof L13ScoreboardRoute
   LearningTransformationRoute: typeof LearningTransformationRoute
   PaymentSuccessRoute: typeof PaymentSuccessRoute
   People_testRoute: typeof People_testRoute
@@ -571,6 +584,13 @@ declare module '@tanstack/react-router' {
       path: '/learning-transformation'
       fullPath: '/learning-transformation'
       preLoaderRoute: typeof LearningTransformationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/l13-scoreboard': {
+      id: '/l13-scoreboard'
+      path: '/l13-scoreboard'
+      fullPath: '/l13-scoreboard'
+      preLoaderRoute: typeof L13ScoreboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hart': {
@@ -757,6 +777,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnterpriseTransformationRoute: EnterpriseTransformationRoute,
   GregCaseStudiesRoute: GregCaseStudiesRoute,
   HartRoute: HartRoute,
+  L13ScoreboardRoute: L13ScoreboardRoute,
   LearningTransformationRoute: LearningTransformationRoute,
   PaymentSuccessRoute: PaymentSuccessRoute,
   People_testRoute: People_testRoute,
