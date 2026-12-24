@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
-import { Lock, AlertCircle, Plus, Trash2, Trophy, ArrowLeft, X } from 'lucide-react'
+import { AlertCircle, Plus, Trash2, Trophy, ArrowLeft, X } from 'lucide-react'
 import { QuizHeader, QuizFooter } from '../components/QuizChrome'
 import {
   getScoreboardGames,
@@ -15,7 +15,6 @@ export const Route = createFileRoute('/l13-scoreboard')({
   component: RouteComponent,
 })
 
-const UNLOCK_KEY = 'l13_scoreboard_unlocked'
 const ELIMINATION_THRESHOLD = 50
 
 function fmtDate(iso: string) {
@@ -49,11 +48,7 @@ function computeGame(game: ScoreboardGame) {
 type Stage = 'list' | 'new' | 'game'
 
 function RouteComponent() {
-  const [unlocked, setUnlocked] = useState(false)
-  const [passwordInput, setPasswordInput] = useState('')
-  const [password, setPassword] = useState('')
-  const [passwordError, setPasswordError] = useState('')
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
   const [games, setGames] = useState<ScoreboardGame[]>([])
@@ -72,11 +67,11 @@ function RouteComponent() {
   const [savingRound, setSavingRound] = useState(false)
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
 
-  async function loadGames(pw: string) {
+  async function loadGames() {
     setLoading(true)
     setError('')
     try {
-      const result = await getScoreboardGames({ data: { password: pw } })
+      const result = await getScoreboardGames()
       setGames(result.games)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load games.')
@@ -86,37 +81,9 @@ function RouteComponent() {
   }
 
   useEffect(() => {
-    const stored = sessionStorage.getItem(UNLOCK_KEY)
-    if (stored) {
-      setPassword(stored)
-      setUnlocked(true)
-      loadGames(stored)
-    }
+    loadGames()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
-  async function handleUnlock(e: React.FormEvent) {
-    e.preventDefault()
-    const pw = passwordInput.trim()
-    setPasswordError('')
-    setLoading(true)
-    try {
-      const result = await getScoreboardGames({ data: { password: pw } })
-      setGames(result.games)
-      sessionStorage.setItem(UNLOCK_KEY, pw)
-      setPassword(pw)
-      setUnlocked(true)
-    } catch (err) {
-      const message = err instanceof Error ? err.message : ''
-      if (message === 'Unauthorized' || !message) {
-        setPasswordError('Incorrect password.')
-      } else {
-        setError(message)
-      }
-    } finally {
-      setLoading(false)
-    }
-  }
 
   function goToList() {
     setStage('list')
@@ -145,7 +112,7 @@ function RouteComponent() {
     setCreating(true)
     setError('')
     try {
-      const result = await createScoreboardGame({ data: { password, title: draftTitle, players } })
+      const result = await createScoreboardGame({ data: { title: draftTitle, players } })
       setGames((prev) => [result.game, ...prev])
       goToGame(result.game.id)
     } catch (err) {
@@ -174,7 +141,7 @@ function RouteComponent() {
     setError('')
     try {
       const result = await addScoreboardRound({
-        data: { password, gameId: activeGameId, round: { points, penalty: Number(draftPenalty) || 0, winner: draftWinner } },
+        data: { gameId: activeGameId, round: { points, penalty: Number(draftPenalty) || 0, winner: draftWinner } },
       })
       updateGameInList(result.game)
       setDraftPoints({})
@@ -190,7 +157,7 @@ function RouteComponent() {
   async function handleUndo() {
     if (!activeGameId) return
     try {
-      const result = await undoLastScoreboardRound({ data: { password, gameId: activeGameId } })
+      const result = await undoLastScoreboardRound({ data: { gameId: activeGameId } })
       updateGameInList(result.game)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to undo round.')
@@ -203,7 +170,7 @@ function RouteComponent() {
       return
     }
     try {
-      await deleteScoreboardGame({ data: { password, gameId: id } })
+      await deleteScoreboardGame({ data: { gameId: id } })
       setGames((prev) => prev.filter((g) => g.id !== id))
       goToList()
     } catch (err) {
@@ -218,33 +185,6 @@ function RouteComponent() {
       <QuizHeader />
 
       <main className="w-full max-w-2xl mx-auto px-6 py-16">
-        {!unlocked ? (
-          <div className="max-w-md mx-auto text-center">
-            <div className="w-14 h-14 rounded-full bg-[#143D2D] flex items-center justify-center mx-auto mb-6">
-              <Lock className="text-white" size={22} />
-            </div>
-            <h1 className="text-3xl font-bold text-[#143D2D] mb-3">21 Cards Scoreboard</h1>
-            <p className="text-gray-600 mb-8 font-light">L13 Family — enter the password to open the scoreboard.</p>
-            <form onSubmit={handleUnlock} className="space-y-4">
-              <input
-                type="password"
-                value={passwordInput}
-                onChange={(e) => setPasswordInput(e.target.value)}
-                placeholder="Access password"
-                className="w-full px-4 py-3 border border-gray-200 rounded-sm focus:outline-none focus:border-[#1E5C3A] text-center"
-                autoFocus
-              />
-              {passwordError && <p className="text-red-500 text-sm">{passwordError}</p>}
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-[#1E5C3A] hover:bg-[#144D2E] disabled:opacity-60 text-white px-6 py-3 rounded-sm font-medium transition-colors"
-              >
-                {loading ? 'Checking…' : 'Unlock'}
-              </button>
-            </form>
-          </div>
-        ) : (
           <div>
             {error && (
               <div className="flex items-start gap-3 bg-red-50 text-red-700 rounded-lg p-4 mb-6 text-sm">
@@ -390,7 +330,6 @@ function RouteComponent() {
               />
             )}
           </div>
-        )}
       </main>
 
       <QuizFooter />

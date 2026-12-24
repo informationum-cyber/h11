@@ -1,8 +1,6 @@
 import { createServerFn } from '@tanstack/react-start'
 import { getStore } from '@netlify/blobs'
 
-const SCOREBOARD_PASSWORD = 'L13FAMILY2026'
-
 export type ScoreboardRound = {
   points: Record<string, number>
   penalty: number
@@ -16,12 +14,6 @@ export type ScoreboardGame = {
   rounds: ScoreboardRound[]
   createdAt: string
   updatedAt: string
-}
-
-function requireAuth(password: string) {
-  if (password.trim().toUpperCase() !== SCOREBOARD_PASSWORD) {
-    throw new Error('Unauthorized')
-  }
 }
 
 function store() {
@@ -41,17 +33,13 @@ function sortedGames(games: ScoreboardGame[]) {
   return [...games].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
 }
 
-export const getScoreboardGames = createServerFn({ method: 'POST' })
-  .inputValidator((data: { password: string }) => data)
-  .handler(async ({ data }) => {
-    requireAuth(data.password)
-    return { games: sortedGames(await readGames()) }
-  })
+export const getScoreboardGames = createServerFn({ method: 'POST' }).handler(async () => {
+  return { games: sortedGames(await readGames()) }
+})
 
 export const createScoreboardGame = createServerFn({ method: 'POST' })
-  .inputValidator((data: { password: string; title: string; players: string[] }) => data)
+  .inputValidator((data: { title: string; players: string[] }) => data)
   .handler(async ({ data }) => {
-    requireAuth(data.password)
     const players = data.players.map((p) => p.trim()).filter(Boolean)
     if (players.length < 2) throw new Error('Need at least 2 players.')
 
@@ -72,9 +60,8 @@ export const createScoreboardGame = createServerFn({ method: 'POST' })
   })
 
 export const addScoreboardRound = createServerFn({ method: 'POST' })
-  .inputValidator((data: { password: string; gameId: string; round: ScoreboardRound }) => data)
+  .inputValidator((data: { gameId: string; round: ScoreboardRound }) => data)
   .handler(async ({ data }) => {
-    requireAuth(data.password)
     const games = await readGames()
     const game = games.find((g) => g.id === data.gameId)
     if (!game) throw new Error('Game not found.')
@@ -85,9 +72,8 @@ export const addScoreboardRound = createServerFn({ method: 'POST' })
   })
 
 export const undoLastScoreboardRound = createServerFn({ method: 'POST' })
-  .inputValidator((data: { password: string; gameId: string }) => data)
+  .inputValidator((data: { gameId: string }) => data)
   .handler(async ({ data }) => {
-    requireAuth(data.password)
     const games = await readGames()
     const game = games.find((g) => g.id === data.gameId)
     if (!game) throw new Error('Game not found.')
@@ -98,9 +84,8 @@ export const undoLastScoreboardRound = createServerFn({ method: 'POST' })
   })
 
 export const deleteScoreboardGame = createServerFn({ method: 'POST' })
-  .inputValidator((data: { password: string; gameId: string }) => data)
+  .inputValidator((data: { gameId: string }) => data)
   .handler(async ({ data }) => {
-    requireAuth(data.password)
     const games = (await readGames()).filter((g) => g.id !== data.gameId)
     await writeGames(games)
     return { success: true }
