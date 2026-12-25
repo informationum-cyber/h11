@@ -368,9 +368,6 @@ function GameView({
 }) {
   const { totals, eliminatedAt, active, finished, champion } = computeGame(game)
 
-  const runningTotals: Record<string, number> = {}
-  game.players.forEach((p) => (runningTotals[p] = 0))
-
   return (
     <div>
       <button onClick={onBack} className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#1E5C3A] mb-6">
@@ -415,10 +412,9 @@ function GameView({
                     }
                     const isWinner = p === round.winner
                     const contribution = isWinner ? 0 : (round.points[p] || 0) + (round.penalty || 0)
-                    runningTotals[p] += contribution
                     return (
                       <td key={p} className={`p-3 text-center ${isWinner ? 'text-[#1E5C3A] font-bold' : ''}`}>
-                        {isWinner ? '0 ★' : runningTotals[p]}
+                        {isWinner ? '0 ★' : contribution}
                       </td>
                     )
                   })}

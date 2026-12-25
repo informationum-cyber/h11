@@ -86,9 +86,6 @@ function LandingPage() {
           />
         </div>
         <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-gray-600">
-          <Link to="/about" className="hover:text-[#D86040] transition-colors">
-            About
-          </Link>
           <Link
             to="/enterprise-transformation"
             className="hover:text-[#D86040] transition-colors"
@@ -237,29 +234,6 @@ function LandingPage() {
             </ul>
           </Link>
         </div>
-      </section>
-
-      {/* ABOUT TEASER */}
-      <section className="w-full max-w-7xl mx-auto px-6 py-20 flex flex-col md:flex-row items-center justify-between gap-10 border-t border-gray-100">
-        <div className="max-w-xl">
-          <div className="inline-block px-4 py-2 bg-[#D86040]/10 text-[#D86040] font-semibold tracking-wide text-sm rounded-full mb-4">
-            ABOUT US
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-[#202830] mb-4 leading-tight">
-            A boutique transformation firm
-          </h2>
-          <p className="text-lg text-gray-600 font-light leading-relaxed">
-            Hansel Eleven is dedicated to guiding organizations and individuals
-            through complexity — with empathy, structure, and a human-centered
-            approach.
-          </p>
-        </div>
-        <Link
-          to="/about"
-          className="shrink-0 inline-flex items-center gap-2 bg-[#202830] text-white px-8 py-4 rounded-sm font-medium hover:bg-[#D86040] transition-colors"
-        >
-          Meet the Team <ArrowRight size={18} />
-        </Link>
       </section>
 
       {/* PUBLISHED RESEARCH SECTION */}

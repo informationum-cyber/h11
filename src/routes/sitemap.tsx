@@ -19,7 +19,6 @@ const sections = [
     heading: 'Company',
     links: [
       { label: 'Home', href: '/' },
-      { label: 'About Us', href: '/about' },
       { label: 'Careers at Hansel Eleven', href: '/careers' },
     ],
   },
@@ -51,7 +50,6 @@ function Sitemap() {
           <img src="/logo-hansel.png" alt="Hansel Eleven Logo" className="h-28 w-auto object-contain" />
         </Link>
         <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-gray-600">
-          <Link to="/about" className="hover:text-[#D86040] transition-colors">About</Link>
           <Link to="/enterprise-transformation" className="hover:text-[#D86040] transition-colors">Enterprise</Link>
           <Link to="/career-transformation" className="hover:text-[#D86040] transition-colors">Career</Link>
           <Link to="/learning-transformation" className="hover:text-[#D86040] transition-colors">Learning</Link>
