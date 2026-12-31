@@ -64,6 +64,7 @@ function RouteComponent() {
   const [draftPoints, setDraftPoints] = useState<Record<string, string>>({})
   const [draftPenalty, setDraftPenalty] = useState('')
   const [draftWinner, setDraftWinner] = useState<string | null>(null)
+  const [draftDealer, setDraftDealer] = useState<string | null>(null)
   const [savingRound, setSavingRound] = useState(false)
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
 
@@ -101,6 +102,7 @@ function RouteComponent() {
     setDraftPoints({})
     setDraftPenalty('')
     setDraftWinner(null)
+    setDraftDealer(null)
     setActiveGameId(id)
     setStage('game')
   }
@@ -127,7 +129,7 @@ function RouteComponent() {
   }
 
   async function handleSaveRound() {
-    if (!activeGameId || !draftWinner) return
+    if (!activeGameId || !draftWinner || !draftDealer) return
     const game = games.find((g) => g.id === activeGameId)
     if (!game) return
     const { active } = computeGame(game)
@@ -141,12 +143,16 @@ function RouteComponent() {
     setError('')
     try {
       const result = await addScoreboardRound({
-        data: { gameId: activeGameId, round: { points, penalty: Number(draftPenalty) || 0, winner: draftWinner } },
+        data: {
+          gameId: activeGameId,
+          round: { points, penalty: Number(draftPenalty) || 0, winner: draftWinner, dealer: draftDealer },
+        },
       })
       updateGameInList(result.game)
       setDraftPoints({})
       setDraftPenalty('')
       setDraftWinner(null)
+      setDraftDealer(null)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to save round.')
     } finally {
@@ -322,6 +328,8 @@ function RouteComponent() {
                 setDraftPenalty={setDraftPenalty}
                 draftWinner={draftWinner}
                 setDraftWinner={setDraftWinner}
+                draftDealer={draftDealer}
+                setDraftDealer={setDraftDealer}
                 onSaveRound={handleSaveRound}
                 savingRound={savingRound}
                 onUndo={handleUndo}
@@ -346,6 +354,8 @@ function GameView({
   setDraftPenalty,
   draftWinner,
   setDraftWinner,
+  draftDealer,
+  setDraftDealer,
   onSaveRound,
   savingRound,
   onUndo,
@@ -360,6 +370,8 @@ function GameView({
   setDraftPenalty: (v: string) => void
   draftWinner: string | null
   setDraftWinner: (v: string | null) => void
+  draftDealer: string | null
+  setDraftDealer: (v: string | null) => void
   onSaveRound: () => void
   savingRound: boolean
   onUndo: () => void
@@ -389,6 +401,7 @@ function GameView({
             <thead>
               <tr className="text-xs text-gray-400 uppercase tracking-wide">
                 <th className="text-left p-3 sticky left-0 bg-white">Round</th>
+                <th className="p-3 text-center whitespace-nowrap">Dealer</th>
                 {game.players.map((p) => (
                   <th key={p} className="p-3 text-center whitespace-nowrap">
                     {p}
@@ -401,6 +414,7 @@ function GameView({
               {game.rounds.map((round, idx) => (
                 <tr key={idx} className="border-t border-gray-100">
                   <td className="p-3 sticky left-0 bg-white font-medium">{idx + 1}</td>
+                  <td className="p-3 text-center text-gray-500 whitespace-nowrap">{round.dealer || '—'}</td>
                   {game.players.map((p) => {
                     const wasOutBefore = eliminatedAt[p] !== undefined && eliminatedAt[p] < idx + 1
                     if (wasOutBefore) {
@@ -423,6 +437,7 @@ function GameView({
               ))}
               <tr className="border-t-2 border-gray-200 font-bold">
                 <td className="p-3 sticky left-0 bg-white">Total</td>
+                <td className="p-3" />
                 {game.players.map((p) => (
                   <td key={p} className={`p-3 text-center ${eliminatedAt[p] !== undefined ? 'text-gray-400' : ''}`}>
                     {totals[p]}
@@ -439,6 +454,27 @@ function GameView({
       {!finished && (
         <div className="rounded-2xl border border-gray-100 p-6 mb-6">
           <p className="text-sm font-semibold text-[#143D2D] mb-4">Add round {game.rounds.length + 1}</p>
+          <div className="mb-5">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">
+              Dealer for this round
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {active.map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => setDraftDealer(p)}
+                  className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
+                    draftDealer === p
+                      ? 'bg-[#1E5C3A] text-white border-[#1E5C3A]'
+                      : 'border-gray-200 text-gray-600 hover:border-[#1E5C3A]'
+                  }`}
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="divide-y divide-gray-100 mb-5">
             {active.map((p) => {
               const isWinner = draftWinner === p
@@ -488,13 +524,13 @@ function GameView({
           </div>
           <button
             onClick={onSaveRound}
-            disabled={!draftWinner || savingRound}
+            disabled={!draftWinner || !draftDealer || savingRound}
             className="w-full bg-[#1E5C3A] hover:bg-[#144D2E] disabled:opacity-40 text-white px-6 py-3 rounded-sm font-medium transition-colors"
           >
             {savingRound ? 'Saving…' : 'Save Round'}
           </button>
           <p className="text-xs text-gray-400 mt-3">
-            Pick who won — their points and the penalty don't count against them.
+            Pick the dealer and who won — the winner's points and the penalty don't count against them.
           </p>
         </div>
       )}
