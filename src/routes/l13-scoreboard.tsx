@@ -380,12 +380,37 @@ function GameView({
 }) {
   const { totals, eliminatedAt, active, finished, champion } = computeGame(game)
 
+  const leader = !finished && game.rounds.length > 0 && active.length > 0
+    ? active.reduce((a, b) => (totals[a] <= totals[b] ? a : b))
+    : null
+  const loser = !finished && game.rounds.length > 0 && active.length > 0
+    ? active.reduce((a, b) => (totals[a] >= totals[b] ? a : b))
+    : null
+  const showLeaderLoser = leader !== null && loser !== null && leader !== loser
+
   return (
     <div>
       <button onClick={onBack} className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#1E5C3A] mb-6">
         <ArrowLeft size={16} /> Back
       </button>
       <h1 className="text-2xl font-bold text-[#143D2D] mb-6">{game.title}</h1>
+
+      {showLeaderLoser && (
+        <div className="flex gap-3 mb-6">
+          <div className="flex-1 bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 text-center animate-pulse">
+            <div className="text-3xl mb-1">👑</div>
+            <div className="text-[11px] uppercase tracking-wide text-amber-600 font-bold">Leading</div>
+            <div className="text-lg font-extrabold text-amber-700 truncate">{leader}</div>
+            <div className="text-xs text-amber-500">{totals[leader!]} pts</div>
+          </div>
+          <div className="flex-1 bg-red-50 border-2 border-red-400 rounded-2xl p-4 text-center animate-pulse">
+            <div className="text-3xl mb-1">😭</div>
+            <div className="text-[11px] uppercase tracking-wide text-red-600 font-bold">Losing</div>
+            <div className="text-lg font-extrabold text-red-700 truncate">{loser}</div>
+            <div className="text-xs text-red-500">{totals[loser!]} pts</div>
+          </div>
+        </div>
+      )}
 
       {finished && (
         <div className="bg-[#1E5C3A] text-white rounded-2xl text-center py-8 px-6 mb-6">
