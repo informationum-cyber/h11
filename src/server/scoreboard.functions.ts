@@ -5,6 +5,8 @@ export type ScoreboardRound = {
   points: Record<string, number>
   penalty: number
   winner: string
+  /** Who dealt the cards for this round. Optional for rounds recorded before this field existed. */
+  dealer?: string
 }
 
 export type ScoreboardGame = {
